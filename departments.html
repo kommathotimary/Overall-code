@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments - University Management System</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Header Section */
+header {
+    background-color: #003366;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Navigation Bar */
+nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background-color: #0066cc;
+}
+
+/* Main Section Styling */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Department Table */
+.department-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+.department-table th, .department-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.department-table th {
+    background-color: #003366;
+    color: white;
+}
+
+.department-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.view-btn {
+    background-color: #003366;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background-color: #0066cc;
+}
+
+/* Add Department Form */
+.add-department-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-department-form h3 {
+    color: #003366;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.add-department-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.add-department-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.add-department-form button {
+    padding: 12px;
+    background-color: #003366;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.add-department-form button:hover {
+    background-color: #0066cc;
+}
+
+/* Footer Section */
+footer {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>University Management System</h1>
+        <!-- Navigation Bar -->
+        <nav>
+            <ul>
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/student-details.html">Student Details</a></li>
+                <li><a href="/faculty-details.html">Faculty Details</a></li>
+                <li><a href="/course-management.html">Course Management</a></li>
+                <li><a href="/departments.html" class="active">Departments</a></li>
+                <li><a href="/event-calendar.html" calss="active">Event Calender</a></li>
+                <li><a href="/logout.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main>
+        <section class="department-list">
+            <h2>University Departments</h2>
+
+            <!-- Department List Table -->
+            <div class="department-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department ID</th>
+                            <th>Department Name</th>
+                            <th>Head of Department</th>
+                            <th>Number of Faculty</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="departmentTable">
+                        <!-- Dynamic Department Data will go here -->
+                        <tr>
+                            <td>CS101</td>
+                            <td>Computer Science</td>
+                            <td>Dr. John Doe</td>
+                            <td>25</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>Math101</td>
+                            <td>Mathematics</td>
+                            <td>Dr. Jane Smith</td>
+                            <td>20</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>Phy101</td>
+                            <td>Physics</td>
+                            <td>Dr. Alan Walker</td>
+                            <td>18</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add Department Form -->
+            <section class="add-department-form">
+                <h3>Add New Department</h3>
+                <form id="addDepartmentForm">
+                    <label for="departmentId">Department ID:</label>
+                    <input type="text" id="departmentId" name="departmentId" required>
+
+                    <label for="departmentName">Department Name:</label>
+                    <input type="text" id="departmentName" name="departmentName" required>
+
+                    <label for="hodName">Head of Department:</label>
+                    <input type="text" id="hodName" name="hodName" required>
+
+                    <label for="departmentLocation">Location:</label>
+                    <input type="text" id="departmentLocation" name="departmentLocation" required>
+                    
+                    <label for="departmentContact">Contact Number:</label>
+                    <input type="text" id="departmentContact" name="departmentContact" required>
+
+                    <label for="facultyCount">Number of Faculty:</label>
+                    <input type="number" id="facultyCount" name="facultyCount" required>
+
+                    <button type="submit">Add Department</button>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 University Management System. All rights reserved.</p>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="scripts.js"></script>
+</body>
+</html>

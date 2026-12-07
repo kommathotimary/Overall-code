@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Management System</title>
+    <style>
+        /* Resetting default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body and General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensures the page takes full height */
+            background-image: url(https://i.ytimg.com/vi/0d5e3KMFKcA/maxresdefault.jpg);
+            background-size: cover; /* Ensures the background image covers the entire page */
+            background-position: center center; /* Centers the image */
+            background-attachment: fixed; /* Keeps the background fixed when scrolling */
+        }
+
+        /* Main content area */
+        main {
+            flex: 1; /* Ensures the main content takes up available space */
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 51, 102, 0.8); /* Added transparency for the navbar */
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo a {
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc00;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #003366;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        /* Media Query for Mobile View */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Hide navigation links on small screens */
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: #003366;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: block; /* Show hamburger menu button */
+            }
+        }
+    </style>
+    <script>
+        // Hamburger menu toggle functionality
+        const hamburger = document.getElementById('hamburger-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="/">University Management</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="books.html">Student Details</a></li>
+                <li><a href="faculty-details.html">Faculty Details</a></li>
+                <li><a href="course-management.html">Course Management</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="event-calender.html">Event Calendar</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+            <!-- Mobile Menu Button -->
+            <div class="hamburger" id="hamburger-menu">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Main Content goes here -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 University Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - University Management System</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Header Section */
+header {
+    background-color: #003366;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Navigation Bar */
+nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background-color: #0066cc;
+}
+
+/* Main Section Styling */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Student Table */
+.student-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+.student-table th, .student-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.student-table th {
+    background-color: #003366;
+    color: white;
+}
+
+.student-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.view-btn {
+    background-color: #003366;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background-color: #0066cc;
+}
+
+/* Add Student Form */
+.add-student-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-student-form h3 {
+    color: #003366;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.add-student-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.add-student-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.add-student-form button {
+    padding: 12px;
+    background-color: #003366;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.add-student-form button:hover {
+    background-color: #0066cc;
+}
+
+/* Footer Section */
+footer {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>University Management System</h1>
+        <!-- Navigation Bar -->
+        <nav>
+            <ul>
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/student-details.html" class="active">Student Details</a></li>
+                <li><a href="/faculty-details.html">Faculty Details</a></li>
+                <li><a href="/course-management.html">Course Management</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/logout.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main>
+        <!-- Student List Section -->
+        <section class="student-list">
+            <h2>Student Details</h2>
+
+            <!-- Student List Table -->
+            <div class="student-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <!-- Dynamic Student Data will go here -->
+                        <tr>
+                            <td>S001</td>
+                            <td>John Doe</td>
+                            <td>Computer Science</td>
+                            <td>2nd Year</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>S002</td>
+                            <td>Jane Smith</td>
+                            <td>Mathematics</td>
+                            <td>3rd Year</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>S003</td>
+                            <td>Alan Walker</td>
+                            <td>Physics</td>
+                            <td>1st Year</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Add Student Section -->
+        <section class="add-student-form">
+            <h3>Add New Student</h3>
+            <form id="addStudentForm">
+                <label for="studentId">Student ID:</label>
+                <input type="text" id="studentId" name="studentId" required>
+
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" required>
+
+                <label for="department">Department:</label>
+                <input type="text" id="department" name="department" required>
+
+                <label for="year">Year:</label>
+                <input type="text" id="year" name="year" required>
+
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 University Management System. All rights reserved.</p>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="scripts.js"></script>
+</body>
+</html>

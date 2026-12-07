@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Details - University Management System</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Header Section */
+header {
+    background-color: #003366;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Navigation Bar */
+nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background-color: #0066cc;
+}
+
+/* Main Section Styling */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Faculty Table */
+.faculty-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+.faculty-table th, .faculty-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.faculty-table th {
+    background-color: #003366;
+    color: white;
+}
+
+.faculty-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.view-btn {
+    background-color: #003366;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background-color: #0066cc;
+}
+
+/* Add Faculty Form */
+.add-faculty-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-faculty-form h3 {
+    color: #003366;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.add-faculty-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.add-faculty-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.add-faculty-form button {
+    padding: 12px;
+    background-color: #003366;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.add-faculty-form button:hover {
+    background-color: #0066cc;
+}
+
+/* Footer Section */
+footer {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>University Management System</h1>
+        <!-- Navigation Bar -->
+        <nav>
+            <ul>
+                <li><a href="/dashboard.html">Dashboard</a></li>
+                <li><a href="/student-details.html">Student Details</a></li>
+                <li><a href="/faculty-details.html" class="active">Faculty Details</a></li>
+                <li><a href="/course-management.html">Course Management</a></li>
+                <li><a href="/departments.html">Departments</a></li>
+                <li><a href="/logout.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main>
+        <!-- Faculty List Section -->
+        <section class="faculty-list">
+            <h2>Faculty Members</h2>
+
+            <!-- Faculty List Table -->
+            <div class="faculty-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faculty ID</th>
+                            <th>Faculty Name</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="facultyTable">
+                        <!-- Dynamic Faculty Data will go here -->
+                        <tr>
+                            <td>F001</td>
+                            <td>Dr. John Doe</td>
+                            <td>Computer Science</td>
+                            <td>Professor</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>F002</td>
+                            <td>Dr. Jane Smith</td>
+                            <td>Mathematics</td>
+                            <td>Associate Professor</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>F003</td>
+                            <td>Dr. Alan Walker</td>
+                            <td>Physics</td>
+                            <td>Assistant Professor</td>
+                            <td><button class="view-btn">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Add Faculty Section -->
+        <section class="add-faculty-form">
+            <h3>Add New Faculty Member</h3>
+            <form id="addFacultyForm">
+                <label for="facultyId">Faculty ID:</label>
+                <input type="text" id="facultyId" name="facultyId" required>
+
+                <label for="facultyName">Faculty Name:</label>
+                <input type="text" id="facultyName" name="facultyName" required>
+
+                <label for="department">Department:</label>
+                <input type="text" id="department" name="department" required>
+
+                <label for="position">Position:</label>
+                <input type="text" id="position" name="position" required>
+
+                <button type="submit">Add Faculty</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 University Management System. All rights reserved.</p>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="scripts.js"></script>
+</body>
+</html>

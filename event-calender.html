@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Calendar - University Management System</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Styling */
+header {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Main Content */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Event Calendar Section */
+.event-calendar {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.event-calendar h2 {
+    color: #003366;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Event List */
+#eventList {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+#eventList li {
+    background-color: #f9f9f9;
+    padding: 12px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+#eventList li:hover {
+    background-color: #e6f7ff;
+    cursor: pointer;
+}
+
+/* Event Form */
+#eventForm {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#eventForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #333;
+}
+
+#eventForm input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+#eventForm button {
+    padding: 12px;
+    background-color: #003366;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+#eventForm button:hover {
+    background-color: #0066cc;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>Event Calendar</h1>
+    </header>
+    <main>
+        <section class="event-calendar">
+            <h2>Upcoming Events</h2>
+            <ul id="eventList">
+                <li>Orientation Day: August 20th, 10 AM - 2 PM</li>
+                <li>Guest Lecture: "The Future of Education" on September 5th, 1 PM</li>
+                <li>Sports Day: September 25th, All Day Event</li>
+                <li>Final Exams: December 10th - December 20th</li>
+                <li>Farewell: April 20th - April 28th</li>
+            </ul>
+            <form id="eventForm">
+
+                <label for="eventId">Event Id:</label>
+                <input type="text" id="eventId" placeholder="Enter event id" required>
+
+                <label for="eventName">Event Name:</label>
+                <input type="text" id="eventName" placeholder="Enter event name" required>
+
+                <label for="eventDate">Event Date:</label>
+                <input type="text" id="eventDate" placeholder="Enter event date" required>
+
+                <label for="startTime">Start Time:</label>
+                <input type="text" id="startTime" placeholder="Enter start time" required>
+
+                <label for="endTime">End Time :</label>
+                <input type="text" id="endTime" placeholder="Enter end time" required>
+
+                <label for="eventLocation">Location:</label>
+                <input type="text" id="eventLocation" placeholder="Enter event location" required>
+
+
+
+                <button type="submit">Add Event</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 University Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
